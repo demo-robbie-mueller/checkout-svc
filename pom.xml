@@ -774,6 +774,17 @@ But it might be needed for Java 10, because I get this error, that I don't get w
 				</configuration>
 			</plugin>
 
+			<plugin>
+				<!-- Builds the runtime container image; the base image is the Java runtime in production -->
+				<groupId>com.google.cloud.tools</groupId>
+				<artifactId>jib-maven-plugin</artifactId>
+				<version>3.4.4</version>
+				<configuration>
+					<from>
+						<image>eclipse-temurin:${java.runtime.version}-jre</image>
+					</from>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 
@@ -825,5 +836,6 @@ But it might be needed for Java 10, because I get this error, that I don't get w
 		<tomcat.major.version>8</tomcat.major.version>
 		<version.tomcat>8.5.32</version.tomcat>
 		<tomcat.url>http://archive.apache.org/dist/tomcat/tomcat-${tomcat.major.version}/v${version.tomcat}/bin/apache-tomcat-${version.tomcat}.zip</tomcat.url>
+		<java.runtime.version>21.0.13_11</java.runtime.version>
 	</properties>
 </project>
